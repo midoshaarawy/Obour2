@@ -1,7 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d47a1">
-<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
+<link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
+<link rel="dns-prefetch" href="https://tile.openstreetmap.org">
 <title>ماكينات العبور</title>
 <style>/* required styles */
 
@@ -675,7 +676,7 @@ body{display:flex;flex-direction:column;height:100dvh;font-family:system-ui,-app
 #cnt{background:#ffffff2e;border-radius:11px;padding:3px 11px;text-align:center;line-height:1.15;white-space:nowrap}
 #cnt b{display:block;font-size:18px}
 #cnt span{font-size:10.5px;opacity:.95}
-#mapw{position:relative;flex:0 0 auto;height:46vh;min-height:220px}
+#mapw{position:relative;flex:0 0 auto;height:38vh;min-height:190px}
 #map{height:100%;width:100%;background:#dfe6ee}
 #msg{position:absolute;z-index:1200;top:8px;left:8px;right:8px;background:#fff8e1;color:#7a4b00;border:1px solid #ffd54f;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;display:none}
 #empty{position:absolute;inset:0;z-index:1100;display:none;align-items:flex-start;justify-content:center;padding:12px 14px;pointer-events:none}
@@ -692,25 +693,25 @@ body{display:flex;flex-direction:column;height:100dvh;font-family:system-ui,-app
 .act .sw,.act .swdo{background:#f3e8ff;color:#5b1a8a}
 .act .sw.on{background:#5b1a8a;color:#fff}
 .act .swdo{background:#5b1a8a;color:#fff}
-main{flex:1 1 auto;overflow:auto;padding:6px 10px 22px;-webkit-overflow-scrolling:touch}
-.sec{font-size:11px;color:#7a8a9e;font-weight:700;margin:10px 4px 6px}
-.it{background:#fff;border-radius:11px;padding:8px 10px;margin-bottom:7px;box-shadow:0 1px 3px #0001;border:2px solid transparent}
+main{flex:1 1 auto;overflow:auto;padding:6px 10px 12px;-webkit-overflow-scrolling:touch}
+.sec{font-size:11px;color:#7a8a9e;font-weight:700;margin:8px 4px 5px}
+.it{background:#fff;border-radius:10px;padding:6px 9px;margin-bottom:6px;box-shadow:0 1px 3px #0001;border:2px solid transparent}
 .it.sel{border-color:#1976d2}
 .it.hint{color:#5a6a7e;font-size:12.5px;line-height:1.7}
 .it .top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.n{font-weight:700;font-size:12.5px;line-height:1.35}
-.dist{font-weight:800;color:#1976d2;font-size:13px;white-space:nowrap}
-.d{font-size:10.5px;color:#5a6a7e;margin-top:3px;line-height:1.5}
+.n{font-weight:700;font-size:12px;line-height:1.3}
+.dist{font-weight:800;color:#1976d2;font-size:12px;white-space:nowrap}
+.d{font-size:10px;color:#5a6a7e;margin-top:2px;line-height:1.4}
 .row{display:flex;gap:6px;margin-top:8px}
 .li{flex:1;min-width:0;font-size:16px;padding:8px 9px;border:1px solid #cfd8e3;border-radius:9px;font-family:inherit;background:#fbfdff;direction:ltr;text-align:left}
 .ls{padding:8px 13px;border:0;border-radius:9px;background:#2e7d32;color:#fff;font-weight:800;font-family:inherit;font-size:14px;white-space:nowrap}
 .err{font-size:12px;color:#b3261e;margin-top:6px;line-height:1.55;display:none}
-.act{display:flex;gap:6px;margin-top:9px}
+.act{display:flex;gap:5px;margin-top:7px}
 .meth{display:flex;gap:6px;margin:0 0 6px}
 .meth button{flex:1;padding:6px 4px;border:1.5px solid #cfd8e3;background:#fff;border-radius:9px;font-family:inherit;font-weight:700;font-size:12px;color:#43566d}
 .meth button.on{background:#0d47a1;border-color:#0d47a1;color:#fff}
 .noloc{width:100%;margin-top:4px;padding:4px;border:0;background:none;color:#5a6a7e;font-family:inherit;font-size:11.5px;text-decoration:underline}
-.act a,.act button{flex:1 1 0;min-width:0;text-align:center;font-size:11px;font-weight:700;text-decoration:none;border-radius:9px;padding:9px 3px;border:0;font-family:inherit;display:inline-block;cursor:pointer;white-space:nowrap}
+.act a,.act button{flex:1 1 0;min-width:0;text-align:center;font-size:10.5px;font-weight:700;text-decoration:none;border-radius:8px;padding:7px 3px;border:0;font-family:inherit;display:inline-block;cursor:pointer;white-space:nowrap}
 .act .go{background:#1976d2;color:#fff}
 .act .sm{background:#e3eefc;color:#0d47a1}
 .act .ed{background:#eef2f7;color:#43566d}
@@ -742,9 +743,9 @@ main{flex:1 1 auto;overflow:auto;padding:6px 10px 22px;-webkit-overflow-scrollin
 .lbl.cl{background:#e6f0fb;border-color:#8fb4dd;color:#0b3c74}
 .lbl.cm{font-size:9px;font-weight:800;color:#43566d;padding:0 3px;letter-spacing:.2px}
 .lbl.cm.sm{font-size:8.5px}
-#exp{flex:0 0 auto;background:#fff;border-top:1px solid #dde5ee;padding:8px 10px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
-#exp button{width:100%;padding:11px;border:0;border-radius:10px;background:#1976d2;color:#fff;font-weight:800;font-family:inherit;font-size:14px;cursor:pointer}
-#exp button#addbig{font-weight:700;padding:13px 11px;font-size:15px}
+#exp{flex:0 0 auto;background:#fff;border-top:1px solid #dde5ee;padding:5px 10px 6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#exp button{width:100%;padding:9px;border:0;border-radius:10px;background:#1976d2;color:#fff;font-weight:800;font-family:inherit;font-size:13.5px;cursor:pointer}
+#exp button#addbig{font-weight:700;padding:9px 11px;font-size:13.5px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px;padding:14px 0 6px;position:sticky;top:-6px;z-index:6;background:#eef2f7;box-shadow:0 3px 4px -3px rgba(0,0,0,.12)}
 .hdr .sec{margin:0}
 .svbtn{border:1px solid #b9d3ee;background:#e8f1fb;color:#0d47a1;border-radius:8px;padding:5px 10px;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.1}
@@ -784,6 +785,16 @@ main{flex:1 1 auto;overflow:auto;padding:6px 10px 22px;-webkit-overflow-scrollin
 #sheet .ok[disabled]{background:#9aa5b1}
 #sheet .co.bad{color:#b3261e;font-weight:700}
 #sheet .no{background:#eef2f7;color:#43566d}
+.tpin{width:34px;height:34px;display:flex;align-items:flex-end;justify-content:center;font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+#tgt{position:absolute;z-index:1250;left:64px;right:8px;bottom:22px;background:#fff;border-radius:12px;box-shadow:0 6px 22px #0004;padding:9px 10px;display:none}
+#tgt.on{display:block}
+#tgt .tt{font-size:12.5px;font-weight:800;color:#1c2b3a}
+#tgt .tc{font-size:11px;color:#6b7b8e;margin-top:2px;direction:ltr;text-align:right;font-family:ui-monospace,monospace}
+#tgt .tr{display:flex;gap:6px;margin-top:8px}
+#tgt .tr button{border:0;border-radius:9px;padding:10px 8px;font-family:inherit;font-weight:800;font-size:12.5px}
+#tgt #tgdir{flex:1;background:#0d47a1;color:#fff}
+#tgt #tgadd{flex:1;background:#eef2f7;color:#0d47a1}
+#tgt #tgx{flex:0 0 40px;background:#eef2f7;color:#43566d}
 .temp{width:22px;height:22px;border-radius:50%;background:#0d47a1;border:3px dashed #fff;box-shadow:0 0 0 2px #0d47a1,0 2px 7px #0006;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#fff}
 </style></head><body>
 <div id="top">
@@ -796,6 +807,7 @@ main{flex:1 1 auto;overflow:auto;padding:6px 10px 22px;-webkit-overflow-scrollin
   <div id="empty"><div class="card"><b>مفيش ولا ماكينة متأكدين من مكانها</b><span>وانت واقف عند الماكينة، دوس «📍 حدد مكاني هنا» جنب اسمها في القايمة تحت — التطبيق بياخد موقع الـGPS بتاعك ويحطها على الخريطة.</span></div></div>
   <div id="sheet"><h3>إضافة ماكينة</h3><div class="co" id="shco"></div><div class="fl">الاسم</div><input id="shname" value="ماكينة جديدة" autocomplete="off" spellcheck="false">
  <div class="fl">رقم الماكينة</div><input id="shcode" placeholder="اختياري — لو سِبته فاضي هيتولّد رقم" inputmode="numeric" autocomplete="off" spellcheck="false" dir="ltr"><div class="bk"><button data-b="ahly" class="on">البنك الأهلي</button><button data-b="misr">بنك مصر</button></div><div class="meth"><button data-m="map" class="on">🗺 الخريطة</button><button data-m="link">🔗 لينك</button><button data-m="gps">📍 موقعي</button></div><div id="shlink" style="display:none"><input id="shli" placeholder="لينك جوجل مابس أو 30.1234,31.5678" autocomplete="off" spellcheck="false" dir="ltr"></div><div class="rw"><button class="ok" id="shok">✔ احفظ</button><button class="no" id="shno">إلغاء</button></div><button class="noloc" id="shnoloc">أو احفظها من غير مكان (تحدده بعدين)</button></div>
+  <div id="tgt"><div class="tt">📍 المكان اللي اخترته</div><div class="tc" id="tgc"></div><div class="tr"><button id="tgdir">🧭 الاتجاهات</button><button id="tgadd">➕ ماكينة هنا</button><button id="tgx">✕</button></div></div>
   <div id="fab"><button id="add" title="ضيف ماكينة">+</button><button id="rec" title="رجّعني لموقعي">🎯</button><button id="lay" title="شكل الخريطة">🛰</button></div>
 </div>
 <div id="bar">
@@ -828,7 +840,7 @@ const $=s=>document.querySelector(s);
 const OB=[30.225,31.470];
 const BOX={la:[30.10,30.32],ln:[31.35,31.62]};
 const ACC_MAX=30,MINZ_LBL=13;
-const map=L.map("map",{zoomControl:false,preferCanvas:true,zoomSnap:0.25,zoomDelta:0.5}).setView(OB,12);
+const map=L.map("map",{zoomControl:false,preferCanvas:true,zoomSnap:0.25,zoomDelta:0.5,fadeAnimation:false,zoomAnimationThreshold:4,wheelDebounceTime:30}).setView(OB,12);
 const AREAS=[{"name": "الياسمين", "lat": 30.164926, "lng": 31.550649, "n": 5}, {"name": "العبور", "lat": 30.237284, "lng": 31.463754, "n": 13}];
 map.createPane("areas");
 map.getPane("areas").style.zIndex=450;
@@ -839,12 +851,41 @@ AREAS.forEach(function(a){
   areaMarks.push({a:a,mark:m});
 });
 L.control.zoom({position:"bottomright"}).addTo(map);
-let tileErr=0;
-function wire(l){l.on("tileerror",()=>{tileErr++;if(tileErr>=3)say("الخريطة مش بتحمّل (النت ضعيف أو مفصول). القايمة والمسافات شغالين.")});l.on("tileload",()=>{if(tileErr){tileErr=0;say("")}})}
-const street=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap",keepBuffer:2});
-let sat=null,satOn=false;
-function satLayer(){if(!sat){sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri World Imagery",keepBuffer:2});wire(sat)}return sat}
-wire(street);street.addTo(map);
+const TILE_TPL="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+function tileUrl(z,x,y){return TILE_TPL.replace("{z}",z).replace("{x}",x).replace("{y}",y)}
+let tileErr=0,osmFallback=false,sat=null,satOn=false;
+let street=L.tileLayer(TILE_TPL,{maxZoom:19,attribution:"Esri, HERE, Garmin, © OpenStreetMap",keepBuffer:4,updateWhenIdle:false,detectRetina:false});
+function wire(l,isStreet){
+  l.on("tileerror",()=>{
+    tileErr++;
+    if(isStreet&&!osmFallback&&tileErr>=3){osmFallback=true;switchOsm();return}
+    if(tileErr>=3)say("الخريطة مش بتحمّل (النت ضعيف أو مفصول). القايمة والمسافات شغالين.");
+  });
+  l.on("tileload",()=>{if(tileErr){tileErr=0;say("")}});
+}
+function switchOsm(){
+  const old=street;
+  street=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap",keepBuffer:4,updateWhenIdle:false});
+  wire(street,false);
+  if(map.hasLayer(old)){map.removeLayer(old);street.addTo(map)}
+}
+function satLayer(){if(!sat){sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri World Imagery",keepBuffer:3,updateWhenIdle:false});wire(sat,false)}return sat}
+wire(street,true);street.addTo(map);
+const PF=new Set();
+let pfT=null;
+function prefetchAround(){
+  if(!navigator.onLine||satOn)return;
+  const z=Math.round(map.getZoom())+1;if(z>19)return;
+  const b=map.getBounds(),nw=map.project(b.getNorthWest(),z),se=map.project(b.getSouthEast(),z);
+  const x0=Math.floor(nw.x/256),x1=Math.floor(se.x/256),y0=Math.floor(nw.y/256),y1=Math.floor(se.y/256);
+  let n=0;
+  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){
+    if(n>=12)return;
+    const k=z+"/"+x+"/"+y;if(PF.has(k))continue;PF.add(k);n++;
+    const im=new Image();im.decoding="async";im.src=tileUrl(z,x,y);
+  }
+}
+function queuePrefetch(){clearTimeout(pfT);pfT=setTimeout(prefetchAround,400)}
 function say(t){const m=$("#msg");m.classList.remove("tap");m.onclick=null;m.textContent=t;m.style.display=t?"block":"none"}
 $("#lay").onclick=()=>{satOn=!satOn;if(satOn){map.removeLayer(street);satLayer().addTo(map)}else{map.removeLayer(sat);street.addTo(map)}$("#lay").textContent=satOn?"🗺":"🛰"};
 window.addEventListener("offline",()=>say("مفيش نت. الخريطة ممكن متظهرش، بس موقعك والمسافات شغالين."));
@@ -1146,6 +1187,8 @@ function relabel(){
 }
 let rlPending=false;
 function relabelSoon(){if(rlPending)return;rlPending=true;requestAnimationFrame(()=>{rlPending=false;relabel()})}
+let lastViewSig="";
+function viewSig(){const c=map.getCenter();return c.lat.toFixed(5)+","+c.lng.toFixed(5)+","+map.getZoom()}
 
 function updateMarkerLook(){
   const sm=map.getZoom()<MINZ_LBL;
@@ -1180,7 +1223,7 @@ function linkBox(a){
 }
 function metaLine(a,d){
   const near=d!=null&&d<15;
-  return bankName(a)+' • كود '+esc(a.num||a.code)+' ✔ لوكيشن مظبوط'+srcTxt(a)+(d!=null&&d>=25?" • ناحية "+bearing(me.lat,me.lng,a.lat,a.lng)+" • مسافة على الهوا":(near?" • انت واقف عندها":" • مسافة على الهوا"));
+  return bankName(a)+' • كود '+esc(a.num||a.code)+' ✔ مظبوط'+srcTxt(a)+(near?" • انت واقف عندها":" • مسافة على الهوا");
 }
 function rowVer(a,d,i){
   const s=sel===a.code,near=d!=null&&d<15;
@@ -1418,8 +1461,10 @@ function onPos(p){
   if(sig!==orderSig){render()}
   else{
     rank={};if(me)rows.forEach((r,i)=>{rank[r.a.code]=i+1});
-    updateRowTexts(rows);updateMarkerLook();relabelSoon();
+    updateRowTexts(rows);
+    const vs=viewSig();if(vs!==lastViewSig){lastViewSig=vs;relabelSoon()}
   }
+  if(tgt&&$("#tgt").classList.contains("on"))$("#tgc").textContent=tgtLine();
   if(first){
     first=false;say("");
     const b=map.getBounds();
@@ -1443,7 +1488,8 @@ $("#rec").onclick=()=>{if(!me){say("لسه مش لاقي موقعك.");return}fo
 $("#near").onclick=()=>{if(!me){say("محتاج موقعك الأول عشان أعرف الأقرب.");return}if(!verified().length){say("مفيش ولا ماكينة مظبوطة لسه. حدد مكان واحدة الأول.");return}stopFollow();sel=null;if(line){map.removeLayer(line);line=null}render();fitNear()};
 $("#all").onclick=()=>{stopFollow();sel=null;if(line){map.removeLayer(line);line=null}render();fitAll()};
 map.on("dragstart",stopFollow);
-map.on("zoomend",()=>{syncLayer();updateMarkerLook();relabel()});
+map.on("zoomend",()=>{syncLayer();updateMarkerLook();relabel();queuePrefetch()});
+map.on("moveend",()=>{relabelSoon();queuePrefetch()});
 map.on("resize",()=>{syncLayer();relabelSoon()});
 
 let placing=false,pending=null,tempMark=null,newBank="ahly",addMode="map";
@@ -1525,11 +1571,52 @@ function commit(lat,lng,src){
 }
 function toggleAdd(){
   if($("#sheet").classList.contains("on")){armMap(false);clearTemp();hideSheet();pending=null;return}
-  pending=null;addMode="map";showSheet();
+  pending=null;addMode="map";$("#tgt").classList.remove("on");showSheet();
 }
 $("#add").onclick=toggleAdd;
 $("#addbig").onclick=toggleAdd;
-map.on("click",function(e){if(!placing)return;placeAt(e.latlng)});
+let tgt=null,tgtMark=null;
+function tgtLine(){
+  if(!tgt)return"";
+  const c=tgt.lat.toFixed(6)+", "+tgt.lng.toFixed(6);
+  return me?(c+"  •  "+fmt(hav(me.lat,me.lng,tgt.lat,tgt.lng))+" على الهوا"):c;
+}
+function showTgt(){
+  if(!tgt)return;
+  $("#tgc").textContent=tgtLine();
+  $("#sheet").classList.remove("on");
+  $("#tgt").classList.add("on");
+}
+function dropTgt(ll){
+  tgt={lat:Math.round(ll.lat*1e6)/1e6,lng:Math.round(ll.lng*1e6)/1e6};
+  if(!tgtMark){
+    tgtMark=L.marker([tgt.lat,tgt.lng],{icon:L.divIcon({className:"",html:'<div class="tpin">📍</div>',iconSize:[34,34],iconAnchor:[17,32]}),zIndexOffset:1600,keyboard:false,riseOnHover:false}).addTo(map);
+  }else tgtMark.setLatLng([tgt.lat,tgt.lng]);
+  showTgt();
+  if(map.panInside)map.panInside([tgt.lat,tgt.lng],{paddingTopLeft:[24,24],paddingBottomRight:[24,132],animate:false});
+}
+function clearTgt(){
+  tgt=null;
+  if(tgtMark){map.removeLayer(tgtMark);tgtMark=null}
+  $("#tgt").classList.remove("on");
+}
+$("#tgx").onclick=clearTgt;
+$("#tgdir").onclick=function(){
+  if(!tgt)return;
+  window.open("https://www.google.com/maps/dir/?api=1&destination="+tgt.lat+","+tgt.lng+"&travelmode=driving","_blank");
+};
+$("#tgadd").onclick=function(){
+  if(!tgt)return;
+  const ll=L.latLng(tgt.lat,tgt.lng);
+  clearTgt();
+  placeAt(ll);
+};
+map.on("click",function(e){
+  const t=e.originalEvent&&e.originalEvent.target;
+  if(t&&t.closest&&(t.closest(".leaflet-marker-icon")||t.closest(".leaflet-control")||t.closest("#tgt")||t.closest("#sheet")))return;
+  if(placing){placeAt(e.latlng);return}
+  dropTgt(e.latlng);
+});
 Array.prototype.forEach.call(document.querySelectorAll("#sheet .bk button"),function(b){
   b.onclick=function(){newBank=b.getAttribute("data-b");Array.prototype.forEach.call(document.querySelectorAll("#sheet .bk button"),function(x){x.classList.toggle("on",x===b)})}
 });
